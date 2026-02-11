@@ -57,8 +57,10 @@ export default function App() {
 
         <div className="meta">
           <div className="about">
-            Standalone playground for the <code>scriptEditor</code> component (Vite + React).
-            Editing is local; the “save” hook just logs changes to the console.
+            A from-scratch demo app (Vite + React + TypeScript) showcasing a
+            <code> contentEditable</code>-based screenplay editor. It tokenizes
+            your input into Fountain-like blocks (scene headings, characters,
+            dialogue, transitions) and keeps an in-browser undo/redo history.
           </div>
           <div>Dirty: {String(dirty)}</div>
           {/* Selected token removed */}
