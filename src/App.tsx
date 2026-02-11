@@ -31,7 +31,7 @@ export default function App() {
     <div className="page">
       <header className="header">
         <div className="titleRow">
-          <h1>Script Editor (extracted)</h1>
+          <h1>Script Editor</h1>
           <div className="actions">
             <button
               type="button"
@@ -56,6 +56,10 @@ export default function App() {
         </div>
 
         <div className="meta">
+          <div className="about">
+            Standalone playground for the <code>scriptEditor</code> component (Vite + React).
+            Editing is local; the “save” hook just logs changes to the console.
+          </div>
           <div>Dirty: {String(dirty)}</div>
           {/* Selected token removed */}
           <div>Characters: {characters.map((c) => c.name).join(', ')}</div>

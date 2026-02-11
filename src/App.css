@@ -56,9 +56,14 @@
 
 .meta {
   font-size: 12px;
-  opacity: 0.85;
+  opacity: 0.9;
   display: grid;
-  gap: 6px;
+  gap: 8px;
+}
+
+.about {
+  opacity: 0.95;
+  max-width: 80ch;
 }
 
 .instructions {
