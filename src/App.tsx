@@ -60,7 +60,8 @@ export default function App() {
             A from-scratch demo app (Vite + React + TypeScript) showcasing a
             <code> contentEditable</code>-based screenplay editor. It tokenizes
             your input into Fountain-like blocks (scene headings, characters,
-            dialogue, transitions) and keeps an in-browser undo/redo history.
+            dialogue, transitions) and keeps a from-scratch undo/redo history
+            persisted in IndexedDB.
           </div>
           <div>Dirty: {String(dirty)}</div>
           {/* Selected token removed */}
