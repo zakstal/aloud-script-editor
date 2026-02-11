@@ -30,7 +30,31 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <h1>Script Editor (extracted)</h1>
+        <div className="titleRow">
+          <h1>Script Editor (extracted)</h1>
+          <div className="actions">
+            <button
+              type="button"
+              onClick={async () => {
+                // ScriptHistory exposes this in the upstream code; in this extracted app
+                // it will exist after the editor initializes.
+                const w = window as any;
+                if (typeof w.resetDb === 'function') {
+                  await w.resetDb();
+                  return;
+                }
+
+                // Fallback: delete the Dexie DB used by history.
+                // This forces a refresh to clear in-memory state too.
+                indexedDB.deleteDatabase('FriendsDatabase');
+                window.location.reload();
+              }}
+            >
+              Reset history
+            </button>
+          </div>
+        </div>
+
         <div className="meta">
           <div>Dirty: {String(dirty)}</div>
           <div>Selected token: {currentTokenId ?? '—'}</div>
