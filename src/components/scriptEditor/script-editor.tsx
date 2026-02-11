@@ -241,10 +241,18 @@ export const ScriptEditor = ({
         onPaste={handlePaste}
         onCut={handleCut}
         onClick={(e) => {
-          const id = (e.target as HTMLElement | null)?.id;
-          const token = scriptTokens.find((token) => token.id === id);
+          const el = (e.target as HTMLElement | null)?.closest?.('[id]') as
+            | HTMLElement
+            | null;
+          const id = el?.id;
+          if (!id) return;
 
-          if (token && token.isDialog) {
+          // Use the *current* token list from the editor state (not the initial props)
+          const token = tokens.find((t) => t?.id === id);
+
+          // In the upstream app this only selects dialogue; for this extracted demo,
+          // select any clicked token so the UI updates.
+          if (token) {
             selectToken(id);
           }
         }}
