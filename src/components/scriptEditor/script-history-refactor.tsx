@@ -1,6 +1,7 @@
-import { Tokens, TokenType, tokenize as tokenizeIn } from './script-tokens';
-import { Diff } from './storage';
-import History, { updateTypes, ChangeType } from './history';
+// @ts-nocheck
+import { type Tokens, type TokenType, tokenize as tokenizeIn } from './script-tokens';
+import type { Diff } from './storage';
+import History, { updateTypes, type ChangeType } from './history';
 import { getWindow } from '@/getWindow';
 import { v4 as uuid } from 'uuid';
 

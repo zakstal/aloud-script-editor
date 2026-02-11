@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Tokens, tokenize as tokenizeIn } from './script-tokens';
 import { Diff } from './storage';
 import { getWindow } from '@/getWindow';

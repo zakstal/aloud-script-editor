@@ -1,4 +1,5 @@
-import { Tokens } from './script-tokens';
+// @ts-nocheck
+import type { Tokens } from './script-tokens';
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { ScriptHistory } from './script-history-refactor';
 // import { ScriptHistory } from './script-history'

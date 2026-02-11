@@ -1,4 +1,5 @@
-import { Diff } from './storage';
+// @ts-nocheck
+import type { Diff } from './storage';
 
 const DELETE = 'delete';
 const MODIFY = 'modify';

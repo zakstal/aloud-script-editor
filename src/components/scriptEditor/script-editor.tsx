@@ -2,7 +2,8 @@
 
 import './script-editor.css';
 
-import { TokenContent, Tokens } from './script-tokens';
+import { TokenContent } from './script-tokens';
+import type { Tokens } from './script-tokens';
 import { useRef, useEffect, useCallback, useMemo } from 'react';
 import { useFountainNodes } from './useFountainNodes';
 
@@ -18,11 +19,15 @@ interface ScriptEditorInput {
   audioScreenPlayVersion: string;
   audioScreenPlayVersionStatus: string;
   pdfText: string;
-  saveLines: () => null;
-  setCharacters: (characters: string[]) => null;
-  setSaveFunc: () => null;
-  setIsEditorDirty: () => null;
-  selectToken: (id: string) => null;
+
+  // In the upstream app these callbacks are wired to persistence/UI.
+  // For this extracted repo we keep them flexible.
+  saveLines: (changes?: any, toastAlert?: boolean) => any;
+  setCharacters: (characters: any) => any;
+  setSaveFunc: (fn: any) => any;
+  setIsEditorDirty: (dirty: boolean) => any;
+  selectToken: (id: string) => any;
+
   screenplayId: string;
   characters: Character[];
   currentTokenId?: string;
@@ -236,7 +241,7 @@ export const ScriptEditor = ({
         onPaste={handlePaste}
         onCut={handleCut}
         onClick={(e) => {
-          const id = e.target.id;
+          const id = (e.target as HTMLElement | null)?.id;
           const token = scriptTokens.find((token) => token.id === id);
 
           if (token && token.isDialog) {
