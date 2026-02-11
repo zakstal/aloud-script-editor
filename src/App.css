@@ -14,7 +14,7 @@
     sans-serif;
 
   /* Make the app itself centered on the page */
-  width: min(1200px, 100%);
+  width: min(1000px, 100%);
   margin: 0 auto;
   box-sizing: border-box;
 }
