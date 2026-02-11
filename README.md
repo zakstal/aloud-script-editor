@@ -1,3 +1,5 @@
+![Script editor demo (top half)](./docs/site-top.png)
+
 # Script Editor (contentEditable)
 
 A small standalone demo app (Vite + React + TypeScript) showcasing a **contentEditable** screenplay editor.
