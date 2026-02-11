@@ -57,8 +57,30 @@ export default function App() {
 
         <div className="meta">
           <div>Dirty: {String(dirty)}</div>
-          <div>Selected token: {currentTokenId ?? '—'}</div>
+          <div>Selected token: {currentTokenId ?? '-'}</div>
           <div>Characters: {characters.map((c) => c.name).join(', ')}</div>
+          <div className="instructions">
+            Formatting tips:
+            <ul>
+              <li>
+                Scene headings: start with <code>INT.</code> / <code>EXT.</code>{' '}
+                (uppercase works best).
+              </li>
+              <li>
+                Character lines: type a NAME in all-caps on its own line (e.g. <code>JOHN</code>). Press <kbd>Tab</kbd> on an empty line to
+                toggle to character.
+              </li>
+              <li>
+                Dialogue: after a character line, the next line becomes dialogue.
+              </li>
+              <li>
+                Transitions: lines like <code>CUT TO:</code> / <code>FADE OUT.</code>
+              </li>
+              <li>
+                Everything else is treated as action.
+              </li>
+            </ul>
+          </div>
         </div>
       </header>
 

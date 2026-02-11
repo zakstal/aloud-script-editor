@@ -58,7 +58,25 @@
   font-size: 12px;
   opacity: 0.85;
   display: grid;
-  gap: 4px;
+  gap: 6px;
+}
+
+.instructions {
+  opacity: 0.95;
+}
+
+.instructions ul {
+  margin: 6px 0 0 16px;
+  padding: 0;
+}
+
+.instructions li {
+  margin: 2px 0;
+}
+
+.instructions code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 }
 
 .main {
