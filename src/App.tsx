@@ -24,7 +24,7 @@ export default function App() {
   const [characters, setCharacters] = useState<any[]>([
     { id: 'narrator', name: 'Narrator', gender: null }
   ]);
-  // (selected token UI removed for the standalone demo)
+  const [currentTokenId, setCurrentTokenId] = useState<string | undefined>();
   const [dirty, setDirty] = useState(false);
 
   return (
@@ -95,7 +95,7 @@ export default function App() {
           audioVersionNumber={'1'}
           audioScreenPlayVersion={'1'}
           audioScreenPlayVersionStatus={'idle'}
-          currentTokenId={undefined}
+          currentTokenId={currentTokenId}
           highlightToken={true}
           // callbacks (mostly no-ops for the demo)
           saveLines={async (changes: any) => {
@@ -117,7 +117,10 @@ export default function App() {
             setDirty(Boolean(v));
             return null;
           }}
-          selectToken={() => null}
+          selectToken={(id: string) => {
+            setCurrentTokenId(id);
+            return null;
+          }}
         />
       </main>
     </div>
