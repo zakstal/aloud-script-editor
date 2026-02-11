@@ -12,6 +12,11 @@
   color: #111;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
     sans-serif;
+
+  /* Make the app itself centered on the page */
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .header {
