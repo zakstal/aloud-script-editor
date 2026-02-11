@@ -1,15 +1,10 @@
 ![Script editor demo (top half)](./docs/site-top.png)
 
-# Script Editor (contentEditable)
+# Screenplay Editor 
 
-A from-scratch demo app (Vite + React + TypeScript) showcasing a `contentEditable`-based screenplay editor. It tokenizes your input into Fountain-like blocks (scene headings, characters, dialogue, transitions) and keeps a from-scratch undo/redo history persisted in IndexedDB.
+A from-scratch screenplay editor built with Vite, React, and TypeScript using contentEditable for the editor. It tokenizes your input into Fountain-like blocks (scene headings, characters, dialogue, transitions) and keeps a from-scratch undo/redo history persisted in IndexedDB. It also includes auto formatting based on what you type. 
 
-## Why this repo exists
-
-This code was **extracted from** the editor used at **aloudstudios.net** (https://aloudstudios.net).
-It predates a later migration to **Slate.js**.
-
-The goal here is to keep the old editor runnable in isolation for debugging, iteration, and reference.
+This code was **extracted from** the editor used at **aloudstudios.net** (https://aloudstudios.net) before migrating to **Slate.js**.
 
 ## Running locally
 
