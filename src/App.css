@@ -1,0 +1,48 @@
+:root {
+  --editor-background: 0 0% 100%;
+  --editor-text: 222 20% 10%;
+  --editor-text-dark: 222 20% 10%;
+  --highlight-color: #ffffba;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24px;
+  background: #f6f7fb;
+  color: #111;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.meta {
+  font-size: 12px;
+  opacity: 0.85;
+  display: grid;
+  gap: 4px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.editor {
+  outline: none;
+  border-radius: 12px;
+  padding: 16px;
+  background: white;
+  min-height: 70vh;
+}

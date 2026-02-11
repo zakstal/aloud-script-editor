@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import './App.css';
+
+import { ScriptEditor } from './components/scriptEditor/script-editor';
+import type { Tokens } from './components/scriptEditor/script-tokens';
+
+const initialTokens: Tokens[] = [
+  {
+    id: 't1',
+    type: 'scene_heading',
+    text: 'INT. KITCHEN - DAY',
+    scene_number: 1
+  },
+  { id: 't2', type: 'action', text: 'A quiet hum from the refrigerator.' },
+  { id: 't3', type: 'character', text: 'NARRATOR' },
+  {
+    id: 't4',
+    type: 'dialogue',
+    text: 'This is a standalone demo of the ScriptEditor.'
+  }
+];
+
+export default function App() {
+  const [characters, setCharacters] = useState<any[]>([
+    { id: 'narrator', name: 'Narrator', gender: null }
+  ]);
+  const [currentTokenId, setCurrentTokenId] = useState<string | undefined>();
+  const [dirty, setDirty] = useState(false);
+
+  return (
+    <div className="page">
+      <header className="header">
+        <h1>Script Editor (extracted)</h1>
+        <div className="meta">
+          <div>Dirty: {String(dirty)}</div>
+          <div>Selected token: {currentTokenId ?? '—'}</div>
+          <div>Characters: {characters.map((c) => c.name).join(', ')}</div>
+        </div>
+      </header>
+
+      <main className="main">
+        <ScriptEditor
+          // core
+          scriptTokens={initialTokens as any}
+          className="editor"
+          pdfText={''}
+          screenplayId={'demo'}
+          characters={characters as any}
+          audioVersionNumber={'1'}
+          audioScreenPlayVersion={'1'}
+          audioScreenPlayVersionStatus={'idle'}
+          currentTokenId={currentTokenId}
+          highlightToken={true}
+          // callbacks (mostly no-ops for the demo)
+          saveLines={async (changes: any) => {
+            // eslint-disable-next-line no-console
+            console.log('saveLines(changes):', changes);
+            return null;
+          }}
+          setCharacters={(newCharacters: any) => {
+            setCharacters((prev) => {
+              // merge by name for demo
+              const byName = new Map(prev.map((c: any) => [c.name, c]));
+              for (const c of newCharacters ?? []) byName.set(c.name, c);
+              return [...byName.values()];
+            });
+            return null;
+          }}
+          setSaveFunc={() => null}
+          setIsEditorDirty={(v: any) => {
+            setDirty(Boolean(v));
+            return null;
+          }}
+          selectToken={(id: string) => {
+            setCurrentTokenId(id);
+            return null;
+          }}
+        />
+      </main>
+    </div>
+  );
+}
