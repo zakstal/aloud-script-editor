@@ -35,8 +35,8 @@
 }
 
 .main {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  justify-content: center;
 }
 
 .editor {
@@ -45,4 +45,9 @@
   padding: 16px;
   background: white;
   min-height: 70vh;
+
+  /* Centered, but always full available width */
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
 }
