@@ -2,9 +2,7 @@
 
 # Script Editor (contentEditable)
 
-A small standalone demo app (Vite + React + TypeScript) showcasing a **contentEditable** screenplay editor.
-
-It tokenizes your input into **Fountain-like blocks** (scene headings, characters, dialogue, transitions) and includes a **from-scratch undo/redo history** persisted in **IndexedDB**.
+A from-scratch demo app (Vite + React + TypeScript) showcasing a `contentEditable`-based screenplay editor. It tokenizes your input into Fountain-like blocks (scene headings, characters, dialogue, transitions) and keeps a from-scratch undo/redo history persisted in IndexedDB.
 
 ## Why this repo exists
 
